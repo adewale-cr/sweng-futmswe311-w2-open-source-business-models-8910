@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement for the campus transit project.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: "Please check existing issues before submitting a new request."
+  - type: dropdown
+    id: component
+    attributes:
+      label: Area
+      description: Which part of the project would this improve?
+      options:
+        - API
+        - Mobile client
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What user need or problem should this address?
+      placeholder: Describe the context and who is affected.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the change you would like to see.
+      placeholder: Explain how the feature could work.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any alternative approaches you have considered.
+      placeholder: Share alternatives or explain why none seem suitable.
+    validations:
+      required: false

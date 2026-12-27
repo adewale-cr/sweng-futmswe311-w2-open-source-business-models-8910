@@ -1,60 +1,50 @@
-# Lab 2: Open-Source Business Models & Community Governance
+# Futminna Campus Transit
 
-**Course:** FUTM SWE311 · Open Source Software  
-**Due:** Sunday 27 December 2026  
-**Marks:** 100
+Futminna Campus Transit is a proposed open-source shuttle tracking platform for
+universities. Its planned API will publish shuttle routes, stops, schedules, and
+vehicle locations; a companion mobile client will let students find nearby
+shuttles, view estimated arrivals, and follow service updates.
 
-## Overview
+## Project status
 
-#### Core Concepts
+This repository is currently a documentation and JavaScript lab starter. The
+API, database, and mobile client described above have not yet been implemented.
+The existing `index.js` only prints a greeting; it does not provide transit
+tracking functionality.
 
-Sustainable open-source ecosystems balance public collaboration with viable economic strategies and clear community standards:
+## Planned stack
 
-- Open-Core Model: Core platform functionality is released as open-source, while enterprise capabilities (SSO, audit logs, high-availability clustering) are licensed commercially.
-- Dual Licensing: Software is distributed under a strong copyleft license (e.g., AGPLv3) for open communities, alongside a commercial license for enterprises unwilling to open their derivative code.
-- SaaS / Managed Hosting & Support: Monetizing cloud infrastructure, SLA-backed enterprise support, training, and custom integrations around free software (e.g., Red Hat, Supabase).
-- Governance Standardization: Healthy OSS projects define contributor expectations explicitly through README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, and SECURITY.md.
+- **API:** Node.js 22 with Express and a versioned REST/JSON interface
+- **Data:** PostgreSQL for routes, stops, schedules, and service records
+- **Live locations:** A replaceable real-time transport such as WebSockets or
+  server-sent events, with polling as a low-bandwidth fallback
+- **Mobile:** React Native with Expo for Android and iOS
 
-#### Lab Exercise 2.1: Designing an OSS Project Governance & Business Blueprint
+This is the proposed project stack, not a list of dependencies already installed
+in this starter repository.
 
-Objective: Structure a community-ready repository and formulate a sustainable monetization model tailored to the Nigerian software market.
+## Run the current starter
 
-1. Repository Initialization: Create a public Git repository named futminna-campus-transit-oss (an open-source campus shuttle tracking API and mobile client).
-2. Governance Documentation: Draft and commit CONTRIBUTING.md (specifying branch naming, Conventional Commits, and PR criteria), CODE_OF_CONDUCT.md (adapted from Contributor Covenant v2.1), and YAML issue templates (.github/ISSUE_TEMPLATE/bug_report.yml and feature_request.yml).
-3. Economic & Sustainability Plan: Author BUSINESS_MODEL.md evaluating two monetization strategies (e.g., Open-Core vs. Managed SaaS) for deploying the transit platform across Nigerian universities, addressing IP protection and community trust.
+Requirements: Node.js 22 or later. No package installation is needed for the
+current starter.
 
-> **Lab Deliverable 2.1: Submit the public Git repository URL containing all governance files, structured YAML issue templates, and the completed BUSINESS_MODEL.md.**
+```sh
+node index.js
+```
 
-## Exercises
+The starter prints a SWENG LAB greeting. There is not yet an API server or
+mobile application to launch.
 
-### Exercise 2: Lab tasks (100 marks)
+## Development setup
 
-#### Core Concepts
+When the API and client are added, their package manifests will define separate
+install and run commands. Until then, contributors can use the existing
+GitHub Actions syntax check locally:
 
-Sustainable open-source ecosystems balance public collaboration with viable economic strategies and clear community standards:
+```sh
+node --check index.js
+```
 
-- Open-Core Model: Core platform functionality is released as open-source, while enterprise capabilities (SSO, audit logs, high-availability clustering) are licensed commercially.
-- Dual Licensing: Software is distributed under a strong copyleft license (e.g., AGPLv3) for open communities, alongside a commercial license for enterprises unwilling to open their derivative code.
-- SaaS / Managed Hosting & Support: Monetizing cloud infrastructure, SLA-backed enterprise support, training, and custom integrations around free software (e.g., Red Hat, Supabase).
-- Governance Standardization: Healthy OSS projects define contributor expectations explicitly through README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, and SECURITY.md.
-
-#### Lab Exercise 2.1: Designing an OSS Project Governance & Business Blueprint
-
-Objective: Structure a community-ready repository and formulate a sustainable monetization model tailored to the Nigerian software market.
-
-1. Repository Initialization: Create a public Git repository named futminna-campus-transit-oss (an open-source campus shuttle tracking API and mobile client).
-2. Governance Documentation: Draft and commit CONTRIBUTING.md (specifying branch naming, Conventional Commits, and PR criteria), CODE_OF_CONDUCT.md (adapted from Contributor Covenant v2.1), and YAML issue templates (.github/ISSUE_TEMPLATE/bug_report.yml and feature_request.yml).
-3. Economic & Sustainability Plan: Author BUSINESS_MODEL.md evaluating two monetization strategies (e.g., Open-Core vs. Managed SaaS) for deploying the transit platform across Nigerian universities, addressing IP protection and community trust.
-
-> **Lab Deliverable 2.1: Submit the public Git repository URL containing all governance files, structured YAML issue templates, and the completed BUSINESS_MODEL.md.**
-
-## How to submit
-
-1. Put each exercise in its own folder or package (for example `exercise_1_1/`).
-2. Commit and push your work to the `main` branch. The build check runs on every push.
-3. Add any written answers (reflections, explanations) to `ANSWERS.md` in this repository.
-4. Open the lab in SWENG LAB and click **Submit for marking**. Your code is marked against these exercises.
-
----
-
-*SWENG LAB · Software Engineering Laboratory*
+Check [CONTRIBUTING.md](CONTRIBUTING.md) for branch, commit, and pull request
+guidance. See [BUSINESS_MODEL.md](BUSINESS_MODEL.md) for the deployment and
+sustainability recommendation.
